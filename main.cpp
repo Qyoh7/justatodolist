@@ -21,10 +21,18 @@ void saveTasks(vector<Task> tasks)
     f.open("tasks.txt");
     if (!f) cout << "Failed to open file\n";
     string line;
+    string val;
     
     while (std::getline(f, line))
     {
-        
+        for (const char &c : line)
+        {
+            if (c == '|')
+            {
+                
+                val.clear();
+            }
+        }
     }
 }
 
