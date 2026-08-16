@@ -41,7 +41,7 @@ void printTasks(std::vector<Task> tasks)
     for (const Task &task : tasks)
     {
         if (task.done) std::cout << "[x] ";
-        else {std::cout << "[ ] ";}
+        else { std::cout << "[ ] "; }
         std::cout << task.id << ": " << task.name << "\n";
     }
 }
@@ -67,31 +67,46 @@ std::vector<std::string> splitString(std::string str)
 int main(int argc, char *argv[])
 {
     int id = 0;
+    Task tempTask{};
+
     std::vector<Task> tasks;
-    std::string command;
-    struct Task tempTask{};
     std::vector<std::string> args;
+
+    std::string command;
+
     bool run = true;
 
+    std::cout << "Tasks CLI\n";
+    std::cout << "Type \"add\" to add an arbitrary amount of items\n";
+    std::cout << "type \"ls\" to list tasks\n";
+    std::cout << "type \"rm [task name or id]\" to mark a task as done\n";
     while (run)
     {
-        std::cout << "Tasks CLI\n";
-        std::cout << "Type \"add\" to add an arbitrary amount of items";
-        std::cout << "type \"ls\" to list tasks";
-        std::cout << "type \"rm [task name or id]\" to mark a task as done";
+        std::cout << "[todo] # ";
         std::cin >> command;
+        std::cout << "\ncommand: " << command << "\n";
+
         args = splitString(command);
+
+        std::cout << "args: ";
+        for (const std::string &arg : args) std::cout << arg << ", ";
         if (strcmp(args[0].data(), "add"))
         {
-            for (int i = 1; i < tasks.size(); i++)
+            for (int i = 1; i < args.size(); i++)
             {
-                tasks.emplace_back(id, args[i], false);
+                tempTask = {.id = i, .name = args[i], .done = false};
+                tasks.push_back(tempTask);
             }
         }
         else if (strcmp(args[0].data(), "ls"))
         {
             printTasks(tasks);
         }
+        else 
+        {
+            std::cout << "Invalid command!\n\n";
+        }
+        std::cout << "\n";
     }
 
     printTasks(tasks);
